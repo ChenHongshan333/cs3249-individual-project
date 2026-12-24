@@ -5,4 +5,4 @@
   4. chat: 好，你刚才把原文和你的解释分开了，这点很清楚。那我想问一个和我研究直接相关的问题：这套流程里，哪一个环节对公开网络照片最脆弱？我的照片可能光照杂乱、有遮挡、背景 -> ok (22s)
   5. critical_review: critical_review -> ok (11s)
   6. judgment: Need more evidence -> ok (20s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\sam-01__v1__run1__s-43690d252b3a.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\sam-01__v1__run1__s-43690d252b3a.json

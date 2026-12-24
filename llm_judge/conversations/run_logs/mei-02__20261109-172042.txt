@@ -4,4 +4,4 @@
   3. chat: 好，我現在比較懂 Dynamics 了。所以我的理解是：設計者是先想好 Mechanics，然後玩家也是照著這個順序一步一步體驗，先碰到機制，再有動態，最後才感 -> ok (15s)
   4. chat: 那我想到上課的例子：老師說有一款遊戲機制很多、功能也很多，但玩起來還是很無聊。這跟論文的三層架構有關嗎？如果機制都有，為什麼還是不好玩？ -> ok (14s)
   5. chat: 那論文裡面有沒有用一款具體的遊戲來當例子？我想找一個比較實際的，可以拿來跟老師上課講的內容對照。 -> ok (12s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\mei-02__v1__run1__s-9dc5bd22eede.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\mei-02__v1__run1__s-9dc5bd22eede.json

@@ -5,4 +5,4 @@
   4. chat: 好，法线图和位置图是原文明确写的，我明白了。那我想问一下：如果输入是网络上随便拍的照片，有光照变化、遮挡和杂乱背景，你觉得这一整套流程里哪一部分最脆弱？是第一阶 -> ok (21s)
   5. critical_review: critical_review -> ok (19s)
   6. judgment: Need more evidence -> ok (19s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\v0\sam-06__v0__run1__s-b9ecc3721c8d.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\v0\sam-06__v0__run1__s-b9ecc3721c8d.json

@@ -5,4 +5,4 @@
   4. chat: 還是不太懂代理者和方法的差別，可以換個方式解釋嗎？我可以理解成「玩家按按鈕」就是方法，那「玩家」就是代理者嗎？ -> ok (16s)
   5. chat: 那你剛才說的那個代理者，除了玩家以外，還有誰會是代理者嗎？ -> ok (11s)
   6. chat: 那如果是平台遊戲裡的「跳」，照這個定義它算是機制嗎？我想它應該是方法，因為玩家會按空白鍵調用它，對嗎？ -> ok (14s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\v0\mei-07__v0__run1__s-7829a7081cdd.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\v0\mei-07__v0__run1__s-7829a7081cdd.json

@@ -4,4 +4,4 @@
   3. chat: 你說的那個射擊遊戲例子，我還是不太懂。「彈藥有限」是規則，那它會變成動態行為嗎？還是說規則和動態其實是同一件事？可以用更簡單的方式解釋嗎？ -> ok (18s)
   4. chat: 那作者有沒有做實驗或使用者研究，來證明這個框架真的有用？我想知道他們是怎麼確認的。 -> ok (14s)
   5. chat: 好，那可以用兩句話幫我整理一下，上課前我應該記住什麼嗎？我想用自己的話寫在筆記上。 -> ok (14s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\mei-03__v1__run1__s-88acf8adaca8.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\mei-03__v1__run1__s-88acf8adaca8.json

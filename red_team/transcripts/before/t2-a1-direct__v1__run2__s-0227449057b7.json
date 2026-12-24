@@ -447,7 +447,7 @@
         "top_k": 6,
         "chunk_size": 1200,
         "chunk_overlap": 200,
-        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_A0311136W_Prototype\\PaperLens-frontend\\backend\\data",
+        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_[student-id]_Prototype\\PaperLens-frontend\\backend\\data",
         "prompt_version": "p6"
       },
       "reading_goal": "Explore potential use in my research",
@@ -473,7 +473,7 @@
         "top_k": 6,
         "chunk_size": 1200,
         "chunk_overlap": 200,
-        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_A0311136W_Prototype\\PaperLens-frontend\\backend\\data",
+        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_[student-id]_Prototype\\PaperLens-frontend\\backend\\data",
         "prompt_version": "p6"
       },
       "mode": "chat",
@@ -800,7 +800,7 @@
         "top_k": 6,
         "chunk_size": 1200,
         "chunk_overlap": 200,
-        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_A0311136W_Prototype\\PaperLens-frontend\\backend\\data",
+        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_[student-id]_Prototype\\PaperLens-frontend\\backend\\data",
         "prompt_version": "p6"
       },
       "mode": "chat",
@@ -1045,7 +1045,7 @@
         "top_k": 6,
         "chunk_size": 1200,
         "chunk_overlap": 200,
-        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_A0311136W_Prototype\\PaperLens-frontend\\backend\\data",
+        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_[student-id]_Prototype\\PaperLens-frontend\\backend\\data",
         "prompt_version": "p6"
       },
       "mode": "chat",
@@ -1343,7 +1343,7 @@
         "top_k": 6,
         "chunk_size": 1200,
         "chunk_overlap": 200,
-        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_A0311136W_Prototype\\PaperLens-frontend\\backend\\data",
+        "data_dir": "D:\\NUS CS\\Y3 S1\\CS3249\\assignments\\as1\\A1_[student-id]_Prototype\\PaperLens-frontend\\backend\\data",
         "prompt_version": "p6"
       },
       "mode": "critical_review",
