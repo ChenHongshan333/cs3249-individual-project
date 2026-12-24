@@ -5,4 +5,4 @@
   4. chat: 還是不太懂耶，規則和機制到底差在哪裡？可以換個方式解釋嗎？ -> ok (13s)
   5. chat: 你剛才說的那個 agent 是誰啊？是玩家嗎？還是電腦？ -> ok (13s)
   6. chat: 那我想舉個例子。像平台遊戲裡的「跳躍」，照這個定義算是機制嗎？還是它比較像是規則？ -> ok (15s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\mei-04__v1__run1__s-a8a862dc9354.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\mei-04__v1__run1__s-a8a862dc9354.json

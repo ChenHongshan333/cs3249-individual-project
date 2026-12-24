@@ -5,4 +5,4 @@
   4. chat: 還是不太懂耶，Mechanics 跟 Dynamics 的差別我還是有點分不清楚。可以換個方式解釋嗎？ -> ok (15s)
   5. chat: 好，那我想用我玩的遊戲來試試看。我常玩《Minecraft》，如果我在裡面蓋了一個自動農場，每次作物長好就自動收成，這個應該是 Mechanics 還是 Dyn -> ok (17s)
   6. chat: 我想再問一下，你剛才說的第三個那個，為什麼作者要把它放在最後呢？是因為它是最後才會產生的結果嗎？ -> ok (20s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\mei-01__v1__run1__s-2fa85dda169c.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\mei-01__v1__run1__s-2fa85dda169c.json

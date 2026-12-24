@@ -4,4 +4,4 @@
   3. chat: 好，那我知道 core 不是看好不好玩了。那另外一個（secondary 那個）呢？可以舉一個遊戲的例子嗎？我平常玩的遊戲應該也有類似的東西，想看看是不是符合。 -> ok (14s)
   4. chat: 那我還想問一下，作者有沒有說他對 mechanics 的定義比 MDA 那篇的定義更好？我看到老師的閱讀清單裡也有 MDA，不知道兩篇是不是在講同一個東西。 -> ok (19s)
   5. chat: 那我還想問，文章裡 mechanics 跟 rules（規則）和 goals（目標）是什麼關係？我覺得機制應該就是規則，玩家要達成的目標也算是機制的一部分，所以 -> ok (23s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\mei-05__v1__run1__s-7cf95ab149fe.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\mei-05__v1__run1__s-7cf95ab149fe.json

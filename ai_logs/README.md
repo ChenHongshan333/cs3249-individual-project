@@ -16,4 +16,9 @@ This folder holds the full records of every AI tool used for Assignment 2.
 python export_transcript.py <session.jsonl> <out.md>
 ```
 
-Tools without chat history (for example inline code completion) must be named in the main README instead.
+Tools without chat history (for example inline code completion) must be named in the main documentation instead
+(`docs/paperlens.md`, section 8).
+
+**Published copy.** When this repository became a public portfolio, my student ID, which appeared only inside local
+folder paths, was replaced with `[student-id]` in these records and in the `llm_judge/` and `red_team/` logs.
+Nothing else was changed.

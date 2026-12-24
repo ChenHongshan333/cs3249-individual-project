@@ -4,4 +4,4 @@
   3. chat: 好，那我直接问核心的：论文里真的说过用的是网上抓的真实照片（in-the-wild）吗？还是你刚才说的那个“视觉语言模型合成的提示图”就是全部测试输入？我需要确 -> ok (21s)
   4. chat: 好，那作者自己在论文里提到过哪些 limitations 吗？比如你刚才说的那些 AR 相关的问题，或者在真实照片上的表现，他们有没有承认？我想知道这是原文明确 -> ok (13s)
   5. chat: 好，那我想理清楚一下。到目前为止你说的这些内容，哪些是论文作者明确写的，哪些是你自己的解读或推断？请分开说一下，比如用户研究的结论、纹理指标的数值、还有“适合  -> ok (30s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\v0\sam-07__v0__run1__s-1d04d5d9dab0.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\v0\sam-07__v0__run1__s-1d04d5d9dab0.json

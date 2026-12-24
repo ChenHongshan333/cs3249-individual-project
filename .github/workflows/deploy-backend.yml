@@ -1,0 +1,59 @@
+name: Deploy backend to Hugging Face Spaces
+
+# Copies backend/ (plus the sample paper) into the Hugging Face Space, which then rebuilds its Docker image.
+# Needs, under Settings -> Secrets and variables -> Actions:
+#   secret   HF_TOKEN  - a Hugging Face access token with write access
+#   variable HF_SPACE  - the Space id, e.g. your-hf-name/paperlens-api
+# The OpenRouter key is NOT stored here: set OPENROUTER_API_KEY as a secret in the Space's own settings.
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - backend/**
+      - deploy/hf-space/**
+      - test_papers/johnny.pdf
+      - .github/workflows/deploy-backend.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-space
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: ${{ vars.HF_SPACE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Assemble the Space folder
+        run: |
+          mkdir -p space/demo_papers
+          cp -r backend/app backend/requirements.lock.txt backend/Dockerfile backend/.dockerignore space/
+          cp deploy/hf-space/README.md space/README.md
+          cp test_papers/johnny.pdf space/demo_papers/   # CC BY-NC 4.0; must match src/samples.ts
+          find space -name __pycache__ -prune -exec rm -rf {} +
+          find space -type f | sort
+
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          python3 -m venv /tmp/hf
+          /tmp/hf/bin/pip install --quiet huggingface_hub
+          /tmp/hf/bin/python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              repo_id=os.environ["HF_SPACE"], repo_type="space", folder_path="space",
+              commit_message=f"Sync from GitHub {os.environ['GITHUB_SHA'][:7]}",
+              delete_patterns=["app/**", "demo_papers/**"],  # drop files that were removed on GitHub
+          )
+          PY

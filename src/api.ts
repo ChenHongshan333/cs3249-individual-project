@@ -1,4 +1,30 @@
 // Typed client for the PaperLens FastAPI backend. Vite proxies /api to http://127.0.0.1:8000 in development.
+// A deployed build talks to the hosted backend instead: VITE_API_BASE (e.g. https://<user>-<space>.hf.space),
+// set at build time by .github/workflows/deploy.yml. Empty = same origin (local dev and `vite preview`).
+const API_BASE = (import.meta.env.VITE_API_BASE ?? '').trim().replace(/\/+$/, '');
+/** True for a production build with no backend configured (e.g. GitHub Pages before the backend is deployed). */
+export const NO_BACKEND = import.meta.env.PROD && !API_BASE;
+/** True when the build talks to a hosted backend (the public demo), which may need a minute to wake up. */
+export const HOSTED_BACKEND = Boolean(API_BASE);
+const apiUrl = (path: string) => `${API_BASE}/api${path}`;
+
+/**
+ * A random ID kept in this browser. On the public demo the backend uses it so that the history list only shows
+ * sessions started from this browser (other visitors' sessions stay private). Not an account and not a secret.
+ */
+const CLIENT_KEY = 'paperlens.clientId';
+function clientId(): string {
+  try {
+    let id = window.localStorage.getItem(CLIENT_KEY);
+    if (!id) {
+      id = `c-${crypto.randomUUID().replace(/-/g, '')}`;
+      window.localStorage.setItem(CLIENT_KEY, id);
+    }
+    return id;
+  } catch {
+    return 'c-no-storage-available';
+  }
+}
 
 export type Verdict = 'Use as proposed' | 'Use with adaptations' | 'Do not use' | 'Need more evidence';
 export const VERDICTS: Verdict[] = ['Use as proposed', 'Use with adaptations', 'Do not use', 'Need more evidence'];
@@ -93,18 +119,23 @@ export type TurnResult = { ok: true; message: AssistantMessage; event_id: string
 export class ApiError extends Error {
   constructor(message: string, readonly code?: 'unreachable') { super(message); }
 }
-const unreachable = () => new ApiError('Cannot reach the PaperLens backend. Start it with `npm run backend`, then retry.', 'unreachable');
+const unreachable = () => new ApiError(NO_BACKEND || HOSTED_BACKEND
+  ? 'Cannot reach the PaperLens demo server. It may be waking up; wait a minute and retry.'
+  : 'Cannot reach the PaperLens backend. Start it with `npm run backend`, then retry.', 'unreachable');
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (NO_BACKEND) throw unreachable();
   let response: Response;
+  const headers = new Headers(init?.headers);
+  headers.set('X-Client-Id', clientId());
   try {
-    response = await fetch(`/api${path}`, init);
+    response = await fetch(apiUrl(path), { ...init, headers });
   } catch {
     throw unreachable();
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    // No JSON body on a 5xx: the dev-server proxy could not reach FastAPI.
+    // No JSON body on a 5xx: the dev-server proxy could not reach FastAPI (or the hosted demo is still starting).
     if (body === null && response.status >= 500) throw unreachable();
     const detail = body?.detail;
     throw new ApiError(typeof detail === 'string' ? detail : `Request failed (${response.status}).`);
@@ -125,7 +156,7 @@ export const api = {
   uploadPaperUrl: (url: string) => request<Paper>('/papers/from-url', json('POST', { url })),
   paper: (paperId: string) => request<Paper>(`/papers/${paperId}`),
   retryPaper: (paperId: string) => request<Paper>(`/papers/${paperId}/retry`, { method: 'POST' }),
-  pdfUrl: (paperId: string) => `/api/papers/${paperId}/pdf`,
+  pdfUrl: (paperId: string) => apiUrl(`/papers/${paperId}/pdf`),
   sessions: () => request<SessionSummary[]>('/sessions'),
   session: (sessionId: string) => request<Session>(`/sessions/${sessionId}`),
   createSession: (data: { paper_id: string; reading_goal: string; research_context: string; language: string }) =>
@@ -140,8 +171,8 @@ export const api = {
     request<{ ok: true; note: Note } | { ok: false; error: string }>(`/sessions/${sessionId}/note`, { method: 'POST' }),
   saveNote: (sessionId: string, fields: Record<string, unknown>) => request<Note>(`/sessions/${sessionId}/note`, json('PUT', fields)),
   deleteSession: (sessionId: string) => request<{ ok: true }>(`/sessions/${sessionId}`, { method: 'DELETE' }),
-  exportUrl: (sessionId: string) => `/api/sessions/${sessionId}/export`,
-  noteMarkdownUrl: (sessionId: string) => `/api/sessions/${sessionId}/note.md`,
+  exportUrl: (sessionId: string) => apiUrl(`/sessions/${sessionId}/export`),
+  noteMarkdownUrl: (sessionId: string) => apiUrl(`/sessions/${sessionId}/note.md`),
 };
 
 /** Start a browser download of a backend URL (the server sets Content-Disposition). */

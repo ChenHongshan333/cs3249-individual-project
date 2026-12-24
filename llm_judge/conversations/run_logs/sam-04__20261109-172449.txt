@@ -5,4 +5,4 @@
   4. chat: 好，Figure 1 大概清楚了。那我更关心几何和纹理加起来的规模：论文里有没有说生成的 mesh 面数大概多少？手机上做实时 AR 渲染会不会太重？你是看到了 -> ok (14s)
   5. critical_review: critical_review -> ok (9s)
   6. judgment: Need more evidence -> ok (12s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\sam-04__v1__run1__s-ba381aeb1a9e.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\sam-04__v1__run1__s-ba381aeb1a9e.json

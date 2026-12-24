@@ -97,6 +97,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .url-field button:hover { background: var(--sage); }
 .upload-card .upload-error { color: var(--danger); font-size: 12px; }
 .upload-card small { font-size: 11px; }
+.upload-column { display: grid; width: min(310px, 84%); gap: 14px; }
+.upload-column .upload-card { width: 100%; }
+.sample-papers { display: grid; gap: 7px; color: var(--muted); font-size: 12px; }
+.sample-papers button {
+  display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--divider); border-radius: 9px;
+  background: var(--paper); color: var(--ink); text-align: left; cursor: pointer;
+}
+.sample-papers button:hover:not(:disabled) { border-color: var(--sage-dark); background: rgb(199 211 192 / 30%); }
+.sample-papers button:disabled { opacity: .5; cursor: not-allowed; }
+.sample-papers strong { font-size: 13px; font-weight: 500; }
+.sample-papers small { color: var(--muted); font-size: 11px; }
 
 @keyframes source-flash { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
 

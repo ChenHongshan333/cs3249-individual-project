@@ -2,14 +2,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, EyeOff, FilePlus2, LoaderCircle, X } from 'lucide-react';
 import type { Paper, Source } from '../api';
+import { SAMPLE_PAPERS, type SamplePaper } from '../samples';
 import { figureParts, sourceText, useT } from '../i18n';
 import { type HighlightStatus, type PdfTarget, PdfViewer } from './PdfViewer';
 
 /** A source the learner clicked; focusLabel is how it is named in the panel ("Source 2", "Note evidence"). */
 export type SourceFocus = Source & { focusLabel: string };
 
-export function LandingUpload({ onFile, onUrl, busy, error }: {
-  onFile: (file: File) => void; onUrl: (url: string) => void; busy: boolean; error: string;
+export function LandingUpload({ onFile, onUrl, onSample, busy, error }: {
+  onFile: (file: File) => void; onUrl: (url: string) => void; onSample: (sample: SamplePaper) => void; busy: boolean; error: string;
 }) {
   const t = useT();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +27,7 @@ export function LandingUpload({ onFile, onUrl, busy, error }: {
   };
   const browse = () => inputRef.current?.click();
   const shownError = localError || error;
-  return <div className="upload-page"><div className="upload-card" role="button" tabIndex={0} onClick={browse} aria-busy={busy}
+  return <div className="upload-page"><div className="upload-column"><div className="upload-card" role="button" tabIndex={0} onClick={browse} aria-busy={busy}
     onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); browse(); } }}
     onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; }}
     onDrop={(event) => { event.preventDefault(); acceptFile(event.dataTransfer.files[0]); }}>
@@ -42,7 +43,13 @@ export function LandingUpload({ onFile, onUrl, busy, error }: {
     </span>
     {shownError && <span className="upload-error" role="alert">{shownError}</span>}
     <small>{t.uploadHint}</small>
-  </div></div>;
+  </div>
+  <div className="sample-papers">
+    <span>{t.trySample}</span>
+    {SAMPLE_PAPERS.map((sample) => <button key={sample.file} type="button" disabled={busy} onClick={() => onSample(sample)}>
+      <strong>{sample.title}</strong><small>{sample.byline}</small>
+    </button>)}
+  </div></div></div>;
 }
 
 /**

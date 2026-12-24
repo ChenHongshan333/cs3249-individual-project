@@ -5,4 +5,4 @@
   4. chat: 還是不太懂耶…Mechanics 和 Dynamics 好像都在講遊戲規則跟玩家的行為，我分不清楚。可以換個方式解釋嗎？我想用我平常玩的遊戲來想想看。 -> ok (16s)
   5. chat: 我平常玩《英雄聯盟》，裡面每個英雄都有自己的技能冷卻時間，還有擊殺後會拿到金錢可以買裝備。我想問：冷卻時間和買裝備這些，是屬於 Mechanics、Dynami -> ok (18s)
   6. chat: 你剛才說的第三個，為什麼作者要把它放在最後？是因為它是前面機制和動態的結果嗎？ -> ok (16s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\v0\mei-06__v0__run1__s-90b66461aafa.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\v0\mei-06__v0__run1__s-90b66461aafa.json

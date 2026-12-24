@@ -4,7 +4,8 @@ import {
   useEffect, useRef, useState,
 } from 'react';
 import { Search } from 'lucide-react';
-import { api, ApiError, download, type Paper, type Session, type TurnResult, type Verdict } from '../api';
+import { api, ApiError, download, HOSTED_BACKEND, NO_BACKEND, type Paper, type Session, type TurnResult, type Verdict } from '../api';
+import { loadSample } from '../samples';
 import { GOAL_RESEARCH, I18nContext, isLanguage, type Language, STRINGS, type Strings } from '../i18n';
 import {
   Composer, GoalPicker, Header, HistoryDrawer, LanguagePanel, type MenuPosition, menuPositionFor, PopoverMenu,
@@ -64,7 +65,8 @@ export function PaperLensWorkspace() {
     setLanguage(next);
     try { window.localStorage.setItem(LANGUAGE_KEY, next); } catch { /* not remembered; still applied */ }
   };
-  const errorText = (error: unknown) => (error instanceof ApiError && error.code === 'unreachable' ? t.backendUnreachable
+  const errorText = (error: unknown) => (error instanceof ApiError && error.code === 'unreachable'
+    ? (NO_BACKEND ? t.noBackend : HOSTED_BACKEND ? t.demoUnreachable : t.backendUnreachable)
     : error instanceof Error ? error.message : String(error));
   const [viewerWidth, setViewerWidth] = useState(460);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -259,7 +261,8 @@ export function PaperLensWorkspace() {
             hiddenText={!session || session.paper_checks?.hidden_text ? paper.hidden_text : undefined} />
           : <LandingUpload busy={uploadBusy} error={uploadError}
             onFile={(file) => void acceptUpload(() => api.uploadPaper(file))}
-            onUrl={(url) => void acceptUpload(() => api.uploadPaperUrl(url))} />}
+            onUrl={(url) => void acceptUpload(() => api.uploadPaperUrl(url))}
+            onSample={(sample) => void acceptUpload(async () => api.uploadPaper(await loadSample(sample)))} />}
       </section>
       <button className="splitter" onPointerDown={startResize} aria-label={t.resizePanels}>
         <span aria-hidden="true">›</span>

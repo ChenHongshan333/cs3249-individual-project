@@ -36,6 +36,12 @@ jobs:
 
       - name: Build website
         run: npm run build
+        env:
+          # Pages serves the site under /<repo-name>/, so asset URLs need that prefix.
+          BASE_PATH: /${{ github.event.repository.name }}/
+          # URL of the hosted backend (Hugging Face Space), set under Settings -> Secrets and variables ->
+          # Actions -> Variables. Without it the site shows the interface and explains how to run it locally.
+          VITE_API_BASE: ${{ vars.PAPERLENS_API_BASE }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

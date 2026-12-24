@@ -5,4 +5,4 @@
   4. chat: 那如果是网上随便拍的照片，阴影很重、或者有遮挡的情况，只靠这一步去光照够吗？你能不能分开说一下：哪些是论文里有证据的，哪些是你的推测？ -> ok (18s)
   5. critical_review: critical_review -> ok (13s)
   6. judgment: Need more evidence -> ok (15s)
-  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_A0311136W_Prototype\PaperLens-frontend\llm_judge\conversations\sam-05__v1__run1__s-dbecc6593d10.json
+  saved D:\NUS CS\Y3 S1\CS3249\assignments\as1\A1_[student-id]_Prototype\PaperLens-frontend\llm_judge\conversations\sam-05__v1__run1__s-dbecc6593d10.json

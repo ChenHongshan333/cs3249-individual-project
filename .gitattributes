@@ -1,3 +1,4 @@
-# Kept in the repository but left out of `git archive` (the submission ZIP).
-A1_A0311136W_Report.pdf export-ignore
-A2_A0311136W_Report.pdf export-ignore
+# Kept in the repository but left out of `git archive` (the old submission ZIP).
+reports/ export-ignore
+writing/ export-ignore
+*.pdf binary
