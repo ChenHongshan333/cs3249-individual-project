@@ -1,13 +1,34 @@
-# CS3249 Conversational User Interfaces · Individual Portfolio
+<h1 align="center">CS3249 Conversational User Interfaces:<br>Individual Portfolio</h1>
 
-**Chen Hongshan** · National University of Singapore · AY2026/27 Semester 1
+<p align="center">
+  <a href="llm_judge/"><img alt="LLM-as-judge: kappa 0.57 to 0.63" src="https://img.shields.io/badge/LLM--as--judge-%CE%BA%200.57%E2%80%930.63-6f42c1?style=flat-square"></a>
+  <a href="red_team/fixes.md"><img alt="Red team: 18/18 pass" src="https://img.shields.io/badge/red%20team-18%2F18%20pass-2da44e?style=flat-square"></a>
+  <a href="docs/assets/paperlens-demo.mp4"><img alt="Demo video" src="https://img.shields.io/badge/demo-video-e5534b?style=flat-square&logo=youtube&logoColor=white"></a><br>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-1c3c3c?style=flat-square&logo=langchain&logoColor=white">
+  <img alt="Chroma vector store" src="https://img.shields.io/badge/Chroma-vector%20store-f2a541?style=flat-square">
+  <img alt="Claude Haiku 5.5 via OpenRouter" src="https://img.shields.io/badge/Claude%20Haiku%205.5-via%20OpenRouter-d97757?style=flat-square&logo=anthropic&logoColor=white">
+</p>
 
 My individual work for CS3249: one conversational system I designed, built and evaluated over two
 assignments, and two design critiques of real conversational AI products.
 
+## Contents
+
+- [PaperLens](#paperlens-a-learning-cui-for-reading-academic-papers)
+  - [Highlights](#highlights)
+  - [Read more](#read-more)
+  - [Run it locally](#run-it-locally)
+- [Critique 1](#critique-1-talking-about-code-acting-on-code)
+- [Critique 2](#critique-2-same-needs-different-advice)
+- [Repository map](#repository-map)
+
 | | Project | What it is |
 |---|---|---|
-| 🔎 | [**PaperLens**](#paperlens-a-learning-cui-for-reading-academic-papers) | A RAG-based conversational interface that helps students read academic papers, with every claim linked to a highlighted PDF passage. Designed in Assignment 1 and implemented and evaluated in Assignment 2. **[Live demo](https://chenhongshan333.github.io/cs3249-individual-project/)** |
+| 🔎 | [**PaperLens**](#paperlens-a-learning-cui-for-reading-academic-papers) | A RAG-based conversational interface that helps students read academic papers, with every claim linked to a highlighted PDF passage. Designed in Assignment 1 and implemented and evaluated in Assignment 2. **[Demo video](docs/assets/paperlens-demo.mp4)** |
 | ✍️ | [**Critique 1**: Three gaps in Claude Code](#critique-1-talking-about-code-acting-on-code) | Essay and talk on how an agentic coding assistant's actions, reports and the user's beliefs drift apart. |
 | 🧳 | [**Critique 2**: Same needs, different advice?](#critique-2-same-needs-different-advice) | Talk on algorithmic bias in an AI travel assistant, with controlled prompt tests and design principles. |
 
@@ -15,9 +36,16 @@ assignments, and two design critiques of real conversational AI products.
 
 ## PaperLens: a learning CUI for reading academic papers
 
-**[▶ Try the live demo](https://chenhongshan333.github.io/cs3249-individual-project/)**: open the sample paper,
-choose a reading goal and ask questions. The demo backend sleeps when nobody uses it, so the first request can
-take about a minute.
+<p align="center">
+  <img src="docs/assets/paperlens-demo.webp" width="900"
+       alt="PaperLens demo at 4x speed: choose a reading goal, read the overview, ask a question, open a cited passage highlighted in the PDF, run a critical review, record a verdict, and get a research-use note.">
+</p>
+
+**[▶ Watch the full walkthrough with narration (MP4, 7 min)](docs/assets/paperlens-demo.mp4)**. The clip above
+is the same walkthrough at 4x speed. It was recorded with the Assignment 1 prototype, whose answers were
+scripted; the Assignment 2 system keeps this interface and generates the answers with a live model. The
+[web preview](https://chenhongshan333.github.io/cs3249-individual-project/) shows the interface only, because the
+backend needs an API key; to try PaperLens with real answers, [run it locally](#run-it-locally).
 
 A student uploads a paper and picks a reading goal (overview, reproduce the method, or explore use in their own
 research). PaperLens answers in short layers that expand on demand. Each claim cites passages the student can
@@ -42,8 +70,14 @@ writes for them, and gets an editable research-use note built from the session.
 - **Interface in four languages** (English, 简体中文, 繁體中文, 日本語). Stored data stays in English so evaluation
   is comparable.
 
-**Stack:** React 19 + TypeScript + Vite, PDF.js · FastAPI, LangGraph, LangChain, Chroma, pypdf/pypdfium2 ·
-Claude Haiku 5.5 and text-embedding-3-small via OpenRouter · GitHub Pages + Hugging Face Spaces (Docker)
+| Stack | |
+|---|---|
+| Frontend | React 19 + TypeScript + Vite, PDF.js |
+| Backend | FastAPI, LangGraph, LangChain, Chroma, pypdf/pypdfium2 |
+| Models | Claude Haiku 5.5 and text-embedding-3-small via OpenRouter |
+| Hosting | GitHub Pages for the interface preview; the backend runs locally (a Docker image for hosting it is included) |
+
+<a name="read-more"></a>
 
 | Read more | |
 |---|---|
@@ -72,8 +106,8 @@ macOS/Linux commands and all configuration options are in the [technical documen
 
 ## Critique 1: Talking about code, acting on code
 
-**Subject:** Claude Code (Anthropic's agentic coding assistant) ·
-**[Essay (PDF)](writing/critique-1/Critique1_Essay.pdf)** · **[Slides (PDF)](writing/critique-1/Critique1_Slides.pdf)**
+**Subject:** Claude Code (Anthropic's agentic coding assistant)<br>
+**Read:** [Essay (PDF)](writing/critique-1/Critique1_Essay.pdf) and [Slides (PDF)](writing/critique-1/Critique1_Slides.pdf)
 
 An agentic assistant acts in the file system but reports in the terminal. The critique follows three gaps that
 open between *what it did*, *what it says it did*, and *what the user believes it did*:
@@ -91,8 +125,8 @@ changed).
 
 ## Critique 2: Same needs, different advice?
 
-**Subject:** algorithmic bias in Ctrip Wendao, an AI travel assistant ·
-**[Slides (PDF)](writing/critique-2/Critique2_Slides.pdf)**
+**Subject:** algorithmic bias in Ctrip Wendao, an AI travel assistant<br>
+**Read:** [Slides (PDF)](writing/critique-2/Critique2_Slides.pdf)
 
 Two controlled tests, each with a fresh account, personalisation off and cleared context:
 
@@ -113,9 +147,9 @@ Brennan, 1991), and **finish the current task before expanding the topic** (Gric
 
 | Path | Contents |
 |---|---|
-| `src/`, `backend/` | PaperLens frontend (React) and backend (FastAPI); `backend/Dockerfile` for the hosted demo |
+| `src/`, `backend/` | PaperLens frontend (React) and backend (FastAPI); `backend/Dockerfile` for hosting the backend |
 | `llm_judge/`, `red_team/` | Evaluation: personas, conversations, judge prompts, labels, agreement; attacks, transcripts, fixes |
-| `docs/` | Technical documentation and architecture diagrams |
+| `docs/` | Technical documentation, architecture diagrams and the demo video (`docs/assets/`) |
 | `reports/` | Assignment 1 and 2 reports |
 | `writing/` | Critique 1 and Critique 2 |
 | `ai_logs/` | Full records of my AI-assisted work on Assignment 2 (transcripts plus English accounts) |

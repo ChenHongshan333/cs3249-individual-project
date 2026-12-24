@@ -2,7 +2,7 @@
 
 > This is the full technical README written for CS3249 Assignment 2 (moved here from the repository root when the
 > repository became a portfolio; see the [portfolio overview](../README.md)). File paths below are relative to the
-> repository root. Section 10 describes the public demo deployment that was added afterwards.
+> repository root. Section 10 describes how the backend can be hosted (prepared afterwards, not active).
 
 PaperLens helps university students read an academic paper through conversation. The learner uploads a
 text-based PDF, picks a reading goal, asks questions, and gets short answers with expandable layers. Every
@@ -12,7 +12,7 @@ gets an editable research-use note drafted from the real session.
 
 The Assignment 1 prototype (scripted answers) is preserved at tag `a1-submission`. `master` contains the
 Assignment 2 system described here. It runs locally (section 1) with its Python backend and an OpenRouter key.
-The public demo (section 10) serves the same frontend from GitHub Pages and the backend from a Hugging Face Space.
+GitHub Pages serves the same frontend as an interface preview; it has no backend (section 10).
 
 ---
 
@@ -269,7 +269,7 @@ keeps the question and shows **Retry**.
 * A valid citation ID only proves the passage was provided. Whether it supports the claim must be checked
   (Step 2).
 * No accounts or authentication, and data is stored as files under `backend/data/`. Locally it is a single-user
-  system; the public demo (section 10) only separates visitors' history lists by a random browser ID.
+  system; a hosted deployment (section 10) only separates visitors' history lists by a random browser ID.
 * DOI links are not resolved. Only direct PDF links and arXiv `/abs/` links are downloaded.
 
 ## 8. AI tool use
@@ -317,9 +317,14 @@ system and the evaluation, not tools used to do the assignment; they are describ
 The red-team paper *PromptScaffold* (`red_team/papers/`) is fictional: its authors, institution and data were
 invented for testing.
 
-## 10. Public demo deployment (added after the assignment)
+## 10. Hosting the backend (prepared after the assignment, not active)
 
-The live demo splits the system across two free hosts:
+**Status:** not deployed. The GitHub Pages site shows the interface only and tells visitors to run PaperLens
+locally; the README links a recorded walkthrough instead. Everything below is in place so the backend can be
+hosted later. Hugging Face now requires a paid plan to create Docker (and Gradio) Spaces; `backend/Dockerfile`
+works on any Docker host.
+
+The planned setup splits the system across two hosts:
 
 ```
 Browser ──► GitHub Pages  (static React build, .github/workflows/deploy.yml)
