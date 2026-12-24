@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ command, mode }) => ({
-  base: '/',
+  // GitHub Pages serves this project under /<repo-name>/; deploy.yml sets BASE_PATH accordingly. Locally: '/'.
+  base: process.env.BASE_PATH || '/',
   plugins: [react({
     babel: command === 'serve' && mode !== 'production'
       ? { plugins: [['module:@locator/babel-jsx', { env: 'development' }]] }

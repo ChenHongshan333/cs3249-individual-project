@@ -51,7 +51,8 @@ def _get_session(session_id: str) -> dict:
 
 # ------------------------------------------------------------------ sessions
 
-def create_session(paper_id: str, reading_goal: str = "", research_context: str = "", language: str = "English") -> dict:
+def create_session(paper_id: str, reading_goal: str = "", research_context: str = "", language: str = "English",
+                   client_id: str | None = None) -> dict:
     paper = storage.load_paper_meta(paper_id)
     if not paper or paper.get("status") != "ready":
         raise UserInputError("This paper is not ready yet. Wait for indexing to finish or retry the upload.")
@@ -72,6 +73,8 @@ def create_session(paper_id: str, reading_goal: str = "", research_context: str 
         # before the hidden-text check existed keep showing the paper as it was then (no hidden-text notice).
         "paper_checks": {"hidden_text": paper.get("hidden_text_check")},
     }
+    if client_id:  # public demo only: which browser created it, so the history list stays per visitor
+        session["client_id"] = client_id
     storage.save_session(session)
     storage.append_log(session["session_id"], {**_base_event("session_created", session),
                                                "reading_goal": session["reading_goal"],
